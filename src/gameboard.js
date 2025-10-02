@@ -24,6 +24,7 @@ export class Gameboard{
        if(fired == false) this.missedShots.push(pair);
     }
     isDefeated(){
+        // could be done by checking isSunken on all ships
         let allShipCoord=[];
           this.ships.forEach(ship => {
            allShipCoord= allShipCoord.concat(ship.coordinates);
