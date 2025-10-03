@@ -21,7 +21,11 @@ export class Gameboard{
             }
         }
     );
-       if(fired == false) this.missedShots.push(pair);
+       if(fired == false){
+         this.missedShots.push(pair)
+         return fired;
+       }
+       return true
     }
     isDefeated(){
         // could be done by checking isSunken on all ships
