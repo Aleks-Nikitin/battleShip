@@ -36,8 +36,10 @@ class UI{
             }
         }
     }
-    hitBoard(player,reference,coordinate){
+    hitBoard(player,board,coordinate){
         player.gameboard.receiveAttack(coordinate);
+        this.clear(board);
+        this.showBoard(board,player);
         /*
         if(player.gameboard.receiveAttack(coordinate)){
              reference.setAttribute("lobster","fasf")
@@ -48,8 +50,17 @@ class UI{
     }
     register(board){
          board.addEventListener("click",(e)=>{
-            console.log(e.target.getAttribute("coordinates"));
+            let temp=[]
+            let coord=e.target.getAttribute("coordinates");
+           temp.push(+coord.at(0))
+           temp.push(+coord.at(2))
+            console.log(temp);
+            this.hitBoard(this.player1,board,temp)
     })
+    }
+    clear(board){
+        console.log("clear")
+       board.innerHTML = '';
     }
    
 }
@@ -59,4 +70,5 @@ bob.player1.gameboard.place([1,1],[3,1]);
 bob.player2.gameboard.place([5,3],[5,6]);
 bob.showBoard(references.board1, bob.player1);
 bob.showBoard(references.board2, bob.player2);
+bob.hitBoard(bob.player1,references.board1,[0,0]);
 bob.register(references.board1);
