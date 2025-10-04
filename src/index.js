@@ -4,8 +4,11 @@ import { Ship } from "./ship.js";
 import "./reset.css";
 import "./styles.css";
 let references={
+    score1:document.querySelector("#score1"),
+    score2:document.querySelector("#score2"),
     board1: document.querySelector("#box1"),
     board2: document.querySelector("#box2"),
+    resetBtn:document.querySelector("#resetBtn")
 }
 class UI{
     constructor(){
@@ -41,6 +44,18 @@ class UI{
             }
         }
     }
+    resetListener(){
+        references.resetBtn.addEventListener("click",()=>{
+            this.clear(references.board1);
+            this.clear(references.board2);
+            this.player1=new Player;
+            this.player2=new  Player;
+            bob.randomShipPlacement(this.player1);
+            bob.randomShipPlacement(this.player2);
+            bob.showBoard(references.board1, this.player1,"1");
+            bob.showBoard(references.board2, this.player2,"2");
+        })
+    }
     hitBoard(player,board,coordinate,boardRef){
         /*
         this.turn1==true? this.turn1=false: this.turn2=true;
@@ -56,6 +71,25 @@ class UI{
             reference.setAttribute("miss","fasf")
         }
         */
+    }
+    randomShipPlacement(player){
+        let shipPlacementArr=[[],[],[],[],[]];
+        let collection=[]
+        for (let i = 0; i < 4; i++) {
+            let x=this.getRandomInt(6)
+            let y= this.getRandomInt(9);
+            while(collection.includes(x,y,x+i)){
+                 x=this.getRandomInt(6)
+                 y= this.getRandomInt(9);
+            }
+            collection.push(x)
+            collection.push(y)
+            collection.push(x+i)
+            shipPlacementArr[i]=[[x,y],[x+i,y]]
+            player.gameboard.place([x,y],[x+i,y])
+        }
+        
+        return shipPlacementArr;
     }
     isEven(turnNum){
         return turnNum %2 ==0
@@ -123,7 +157,9 @@ class UI{
                             temp.push(+coord.at(0))
                             temp.push(+coord.at(2))
                             this.hitBoard(this.player2,references.board2,temp,"2");
-                            if(this.checkDefeat(this.player2)) console.log("Player 1 won")
+                            if(this.checkDefeat(this.player2)){
+                                alert("Player 1 won");
+                            } 
                             console.log(this.checkDefeat(this.player2));
                             player2Turn=true;
                             player1Turn=false
@@ -137,7 +173,9 @@ class UI{
                             temp.push(+coord.at(0))
                             temp.push(+coord.at(2))
                             this.hitBoard(this.player1,references.board1,temp,"1");
-                            if(this.checkDefeat(this.player1)) console.log("Player 2 won")
+                            if(this.checkDefeat(this.player1)){
+                                alert("Player 2 won")
+                            } 
                             player2Turn=false;
                             player1Turn=true
                             references.board2.style.cssText="filter: brightness(100%);"
@@ -180,9 +218,11 @@ class UI{
 */
 }
 let bob=new UI;
-bob.player1.gameboard.place([0,0],[0,3]);
-bob.player1.gameboard.place([1,1],[3,1]);
-bob.player2.gameboard.place([5,3],[5,6]);
+bob.resetListener();
+bob.randomShipPlacement(bob.player1);
+bob.randomShipPlacement(bob.player2);
+
+//bob.player1.gameboard.place([1,1],[3,1]);
 bob.showBoard(references.board1, bob.player1,"1");
 bob.showBoard(references.board2, bob.player2,"2");
 bob.output();
