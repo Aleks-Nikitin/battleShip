@@ -90,6 +90,21 @@ class UI{
     checkDefeat(player){
         return player.gameboard.defeat;
     }
+    getRandomInt(max) {
+    return Math.floor(Math.random() * max);
+    }
+    computerPlayer(){
+        let all =references.board1.children;
+        let num=this.getRandomInt(all.length-1);
+        let atkNode=all[num];
+        while((!(atkNode.hasAttribute("miss"))&& !(atkNode.hasAttribute("hitted")))==false){
+            num=this.getRandomInt(all.length-1);
+            atkNode=all[num];
+        }
+        if(!(atkNode.hasAttribute("miss"))&& !(atkNode.hasAttribute("hitted"))){
+            return atkNode.getAttribute("coordinates");
+        }
+    }
     determineBoard(){
             let player1Turn=true;
             let player2Turn =false; 
@@ -103,7 +118,6 @@ class UI{
                     if(player1Turn){
                         references.board1.style.cssText="filter: brightness(83%);"
                         if(e.target.getAttribute("board")=="2" && !(e.target.hasAttribute("miss"))&& !(e.target.hasAttribute("hitted"))){
-                            
                             let temp=[]
                             let coord=e.target.getAttribute("coordinates");
                             temp.push(+coord.at(0))
@@ -116,11 +130,10 @@ class UI{
                             references.board1.style.cssText="filter: brightness(100%);"
                             references.board2.style.cssText="filter: brightness(83%);"
                         }
-                    }else if(player2Turn){
+                    }if(player2Turn){
                           references.board2.style.cssText="filter: brightness(83%);"
-                          if(e.target.getAttribute("board")=="1" && !(e.target.hasAttribute("miss"))&& !(e.target.hasAttribute("hitted"))){
                             let temp=[]
-                            let coord=e.target.getAttribute("coordinates");
+                            let coord=this.computerPlayer();
                             temp.push(+coord.at(0))
                             temp.push(+coord.at(2))
                             this.hitBoard(this.player1,references.board1,temp,"1");
@@ -130,7 +143,7 @@ class UI{
                             references.board2.style.cssText="filter: brightness(100%);"
                             references.board1.style.cssText="filter: brightness(83%);"
 
-                        }
+                        
                     }
                 }
             })
@@ -173,6 +186,7 @@ bob.player2.gameboard.place([5,3],[5,6]);
 bob.showBoard(references.board1, bob.player1,"1");
 bob.showBoard(references.board2, bob.player2,"2");
 bob.output();
+bob.computerPlayer();
 //bob.hitBoard(bob.player1,references.board1,[0,0]);
 //bob.listen(references.board1,bob.player1,references.board2,bob.player2);
    let firstTurn =true;
