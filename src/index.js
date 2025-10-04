@@ -87,6 +87,9 @@ class UI{
         console.log("clear")
        board.innerHTML = '';
     }
+    checkDefeat(player){
+        return player.gameboard.defeat;
+    }
     determineBoard(){
             let player1Turn=true;
             let player2Turn =false; 
@@ -94,8 +97,9 @@ class UI{
                 let onBoard=e.target.hasAttribute("coordinates");
                 console.log(onBoard)
                 if(onBoard){
+                    /*
                     console.log(`${player1Turn} player 1 turn`);
-                  console.log(`${player2Turn} player 2 turn`);
+                  console.log(`${player2Turn} player 2 turn`);*/
                     if(player1Turn){
                         references.board1.style.cssText="filter: brightness(83%);"
                         if(e.target.getAttribute("board")=="2" && !(e.target.hasAttribute("miss"))&& !(e.target.hasAttribute("hitted"))){
@@ -105,6 +109,8 @@ class UI{
                             temp.push(+coord.at(0))
                             temp.push(+coord.at(2))
                             this.hitBoard(this.player2,references.board2,temp,"2");
+                            if(this.checkDefeat(this.player2)) console.log("Player 1 won")
+                            console.log(this.checkDefeat(this.player2));
                             player2Turn=true;
                             player1Turn=false
                             references.board1.style.cssText="filter: brightness(100%);"
@@ -118,10 +124,12 @@ class UI{
                             temp.push(+coord.at(0))
                             temp.push(+coord.at(2))
                             this.hitBoard(this.player1,references.board1,temp,"1");
+                            if(this.checkDefeat(this.player1)) console.log("Player 2 won")
                             player2Turn=false;
                             player1Turn=true
                             references.board2.style.cssText="filter: brightness(100%);"
                             references.board1.style.cssText="filter: brightness(83%);"
+
                         }
                     }
                 }

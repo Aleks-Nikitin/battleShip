@@ -17,7 +17,7 @@ export class Gameboard{
                 this.hitsGameboard.push(pair);
                 fired=true;
                 ship.hit();
-                //this.isDefeated();
+                this.isDefeated();
                 return;
             }
         }
@@ -29,14 +29,22 @@ export class Gameboard{
        return true
     }
     isDefeated(){
+        let state=[];
+        this.ships.forEach(ship => {
+           state.push(ship.Sunken);
+        });
+        if(!(state.includes(false))){
+            this.defeat=true
+        }
         // could be done by checking isSunken on all ships
+        /*
         let allShipCoord=[];
           this.ships.forEach(ship => {
            allShipCoord= allShipCoord.concat(ship.coordinates);
         });
         if(JSON.stringify(allShipCoord)== JSON.stringify(this.hitsGameboard)){
             this.defeat=true;
-        }
+        }*/
     }
 
 }

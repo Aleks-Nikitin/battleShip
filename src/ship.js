@@ -23,6 +23,7 @@ export class Ship{
     }
     hit(){
         this.hits++
+        this.isSunk();
         return this.hits;
     }
     isSunk(){
