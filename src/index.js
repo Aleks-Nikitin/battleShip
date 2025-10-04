@@ -9,18 +9,23 @@ let references={
 }
 class UI{
     constructor(){
+        this.turn1=true;
+        this.turn2=false;
+        this.currentClick=false;
+        this.turn=0;
         this.player1 = new Player;
         this.player2= new Player;
     }
-    showBoard(board,player){
+    showBoard(board,player,boardRef){
         for (let i = 0; i < 10; i++) {
             const num1 = i;
             for (let j = 0; j < 10; j++) {
                 let cell =document.createElement("div");
                // cell.setAttribute("data-id", crypto.randomUUID());
                 cell.setAttribute("coordinates", [i,j]);
+                cell.setAttribute("board", boardRef);
                 if(JSON.stringify(player.gameboard.hitsGameboard).includes(JSON.stringify([i,j]))){
-                    cell.setAttribute("lobster","ysellow");
+                    cell.setAttribute("hitted","ysellow");
                 }
                 else if(JSON.stringify(player.gameboard.missedShots).includes(JSON.stringify([i,j]))){
                     cell.setAttribute("miss","yellsow");
@@ -36,10 +41,14 @@ class UI{
             }
         }
     }
-    hitBoard(player,board,coordinate){
+    hitBoard(player,board,coordinate,boardRef){
+        /*
+        this.turn1==true? this.turn1=false: this.turn2=true;
+        this.turn++;*/
+        console.log(this.turn)
         player.gameboard.receiveAttack(coordinate);
         this.clear(board);
-        this.showBoard(board,player);
+        this.showBoard(board,player,boardRef);
         /*
         if(player.gameboard.receiveAttack(coordinate)){
              reference.setAttribute("lobster","fasf")
@@ -48,27 +57,153 @@ class UI{
         }
         */
     }
-    register(board){
-         board.addEventListener("click",(e)=>{
+    isEven(turnNum){
+        return turnNum %2 ==0
+    }
+    /*
+    process(e,player,board){
+         let temp=[]
+            let coord=e.target.getAttribute("coordinates");
+           temp.push(+coord.at(0))
+           temp.push(+coord.at(2))
+            console.log(temp);
+            this.hitBoard(player,board,temp)
+    }
+    register(board,player){
+        
+         board.addEventListener("click", (e)=>{
             let temp=[]
             let coord=e.target.getAttribute("coordinates");
            temp.push(+coord.at(0))
            temp.push(+coord.at(2))
             console.log(temp);
-            this.hitBoard(this.player1,board,temp)
+            this.hitBoard(player,board,temp)
     })
     }
+    unregister(board){
+        board.removeEventListener("click");
+    }*/
     clear(board){
         console.log("clear")
        board.innerHTML = '';
     }
-   
+    determineBoard(){
+            let player1Turn=true;
+            let player2Turn =false; 
+            document.addEventListener("click",(e)=>{
+                let onBoard=e.target.hasAttribute("coordinates");
+                console.log(onBoard)
+                if(onBoard){
+                    console.log(`${player1Turn} player 1 turn`);
+                  console.log(`${player2Turn} player 2 turn`);
+                    if(player1Turn){
+                        references.board1.style.cssText="filter: brightness(83%);"
+                        if(e.target.getAttribute("board")=="2" && !(e.target.hasAttribute("miss"))&& !(e.target.hasAttribute("hitted"))){
+                            
+                            let temp=[]
+                            let coord=e.target.getAttribute("coordinates");
+                            temp.push(+coord.at(0))
+                            temp.push(+coord.at(2))
+                            this.hitBoard(this.player2,references.board2,temp,"2");
+                            player2Turn=true;
+                            player1Turn=false
+                            references.board1.style.cssText="filter: brightness(100%);"
+                            references.board2.style.cssText="filter: brightness(83%);"
+                        }
+                    }else if(player2Turn){
+                          references.board2.style.cssText="filter: brightness(83%);"
+                          if(e.target.getAttribute("board")=="1" && !(e.target.hasAttribute("miss"))&& !(e.target.hasAttribute("hitted"))){
+                            let temp=[]
+                            let coord=e.target.getAttribute("coordinates");
+                            temp.push(+coord.at(0))
+                            temp.push(+coord.at(2))
+                            this.hitBoard(this.player1,references.board1,temp,"1");
+                            player2Turn=false;
+                            player1Turn=true
+                            references.board2.style.cssText="filter: brightness(100%);"
+                            references.board1.style.cssText="filter: brightness(83%);"
+                        }
+                    }
+                }
+            })
+        
+    }
+    output(){
+        this.determineBoard()
+    }/*
+    globalListen(){
+        let returnVal=true;
+    document.addEventListener('click', (e)=>{
+  if(e.target.hasAttribute("coordinates")){
+    this.currentClick=true
+  }
+})
+    }
+    listen(board1,player1,board2,player2){
+        this.globalListen();
+       if(this.currentClick){
+        if(this.isEven(this.turn)){
+                console.log("even")
+            board1.removeEventListener("click",this.process());
+            board2.addEventListener("click",(e)=>{
+                this.process(e,player2,board2);
+            })
+        }else{
+            console.log("odd")
+            board1.addEventListener("click",(e)=>{
+                this.process(e,player1,board1);
+            })
+        }
+    }
+}
+*/
 }
 let bob=new UI;
 bob.player1.gameboard.place([0,0],[0,3]);
 bob.player1.gameboard.place([1,1],[3,1]);
 bob.player2.gameboard.place([5,3],[5,6]);
-bob.showBoard(references.board1, bob.player1);
-bob.showBoard(references.board2, bob.player2);
-bob.hitBoard(bob.player1,references.board1,[0,0]);
-bob.register(references.board1);
+bob.showBoard(references.board1, bob.player1,"1");
+bob.showBoard(references.board2, bob.player2,"2");
+bob.output();
+//bob.hitBoard(bob.player1,references.board1,[0,0]);
+//bob.listen(references.board1,bob.player1,references.board2,bob.player2);
+   let firstTurn =true;
+    let secondTurn =false;
+    /*
+ document.addEventListener('click', (e)=>{
+ 
+  if(e.target.hasAttribute("coordinates")){
+    let coord=e.target.getAttribute("coordinates");
+    if(firstTurn){
+        let temp=[]
+        temp.push(+coord.at(0))
+        temp.push(+coord.at(2))
+        bob.hitBoard(bob.player2,references.board2,temp)
+        firstTurn=false;
+        secondTurn=true;
+    
+    }else if(secondTurn){
+           let temp=[]
+        temp.push(+coord.at(0))
+        temp.push(+coord.at(2)) 
+        bob.hitBoard(bob.player1,references.board1,temp)
+        firstTurn=true;
+        secondTurn=false;
+    }
+ 
+  }
+})
+*/
+/*
+let temp=[]
+        temp.push(+coord.at(0))
+        temp.push(+coord.at(2))
+    if(bob.isEven(bob.turn)){
+        bob.hitBoard(bob.player2,references.board2,temp)
+        temp=[]
+    }else{
+        bob.hitBoard(bob.player1,references.board1,temp)
+        temp=[]
+    }
+
+    */

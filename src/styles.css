@@ -44,7 +44,7 @@ div[coordinates]{
   background-color: white;
   border: 1px solid black;
 }
-div div[lobster]{
+div div[hitted]{
   background-color: red;
 }
 div div[miss]{

@@ -17,6 +17,7 @@ export class Gameboard{
                 this.hitsGameboard.push(pair);
                 fired=true;
                 ship.hit();
+                //this.isDefeated();
                 return;
             }
         }
