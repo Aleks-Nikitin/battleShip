@@ -44,6 +44,7 @@ div[data-id]{
   background-color: aquamarine;
   border: #384959 3px solid;
 }
+
 div[coordinates]{
   background-color: white;
   border: 1px solid black;
@@ -81,4 +82,7 @@ button.reset{
 div[ship]{
   background-color: #0677e1;
   border-radius: 10px solid red;
+}
+div[board="2"]{
+  background-color: rgb(255, 255, 255);
 }

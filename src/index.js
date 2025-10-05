@@ -12,6 +12,8 @@ let references={
 }
 class UI{
     constructor(){
+        this.num1=0;
+        this.num2=0;
         this.turn1=true;
         this.turn2=false;
         this.currentClick=false;
@@ -158,9 +160,12 @@ class UI{
                             temp.push(+coord.at(2))
                             this.hitBoard(this.player2,references.board2,temp,"2");
                             if(this.checkDefeat(this.player2)){
+                                   this.num1=  +references.score1.textContent;
+                                   references.score1.textContent=++this.num1;
+                                   references.resetBtn.click()
                                 alert("Player 1 won");
+                                return
                             } 
-                            console.log(this.checkDefeat(this.player2));
                             player2Turn=true;
                             player1Turn=false
                             references.board1.style.cssText="filter: brightness(100%);"
@@ -174,7 +179,11 @@ class UI{
                             temp.push(+coord.at(2))
                             this.hitBoard(this.player1,references.board1,temp,"1");
                             if(this.checkDefeat(this.player1)){
+                                this.num2=  +references.score2.textContent;
+                                   references.score2.textContent=++this.num2;
+                                   references.resetBtn.click()
                                 alert("Player 2 won")
+                                return
                             } 
                             player2Turn=false;
                             player1Turn=true
