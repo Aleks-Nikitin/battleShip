@@ -1,88 +1,106 @@
-
-:root{
-    --main-bg-color: #384959;
+:root {
+  --main-bg-color: #384959;
 }
-body{
-    height: 100vh;  
-    
+body {
+  height: 100vh;
+}
+.headline h1 {
+  color: white;
+  text-align: center;
+  font-size: 3rem;
 }
 .container {
-    height: 100%;
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 7fr 1fr;
-    background-color: var(--main-bg-color);
+  height: 100%;
+  display: grid;
+  justify-items: center;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 10fr 1fr;
+  background-color: var(--main-bg-color);
 }
-.middle{
+.middle {
+  width: clamp(50%, 70%, 80%);
   display: grid;
   grid-row: 2/3;
-  
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 8fr 1fr;
 }
-.boardBox{
+.boardBox {
   grid-row: 1/2;
 }
-.footer{
-  grid-row:2/3;
+
+.footer {
+  grid-row: 2/3;
   justify-content: center;
   display: flex;
 }
-.top{
+.top {
   display: grid;
   align-items: end;
   grid-row: 1/2;
 }
-.boardBox{
+.boardBox {
   display: grid;
 
-  grid-template-columns: repeat(10,1fr);
-  grid-template-rows: repeat(10,1fr);
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
   padding: 20px;
 }
-div[data-id]{
+div[data-id] {
   background-color: aquamarine;
   border: #384959 3px solid;
 }
 
-div[coordinates]{
+div[coordinates] {
   background-color: white;
   border: 1px solid black;
 }
-div div[hitted]{
-  background-color: red;
+div div[hitted] {
+  border-radius: 5px;
+  position: relative;
+  background-color: #b78b8b;
 }
-div div[miss]{
+div div[hitted]:after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  content: "\274c";
+  font-size: 25px;
+  color: #ffffff;
+  line-height: 50px;
+  text-align: center;
+}
+div div[miss] {
   background-color: rgb(139, 143, 138);
 }
-button.reset{
+button.reset {
   margin-left: 20px;
 }
-.scores{
-  font-size: 70px;
+.scores {
+  font-size: 50px;
   color: white;
   display: flex;
   justify-content: space-around;
   align-content: end;
 }
-.randomiseBtn{
+.randomiseBtn {
   background-color: #0677e1;
   appearance: none;
   margin: 0;
   color: aliceblue;
-  
+
   font-size: large;
   padding: 0px 15px 0px 15px;
   border: 1px solid black;
   border-radius: 10px;
 }
-.randomiseBtn:hover{
-   font-weight: bold;
+.randomiseBtn:hover {
+  font-weight: bold;
 }
-div[ship]{
-  background-color: #0677e1;
-  border-radius: 10px solid red;
+div[ship] {
+  background-color: #65aaec;
 }
-div[board="2"]{
+div[board="2"] {
   background-color: rgb(255, 255, 255);
 }
